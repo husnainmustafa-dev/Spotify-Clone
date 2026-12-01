@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Spotify clone web player built with HTML, CSS and vanilla JavaScript.">
+    <meta name="theme-color" content="#000000">
+    <title>Spotify - Web Player: Music for everyone</title>
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="css/utility.css">
+    <link rel="stylesheet" href="css/spotify.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+
+    <header class="topbar">
+        <div class="topbar__left">
+            <button class="icon-btn hamburger" id="openMenu" aria-label="Open library" aria-controls="sidebar"
+                aria-expanded="false">
+                <img class="invert" src="img/hamburger.svg" width="28" alt="">
+            </button>
+            <a href="spotify.html" class="logo" aria-label="Spotify home"><img class="invert" src="img/logo.svg"
+                    width="110" alt="Spotify"></a>
+            <a href="spotify.html" class="home-btn" aria-label="Home"><img class="invert" src="img/home.svg" width="24"
+                    alt=""></a>
+            <form class="search" role="search" onsubmit="return false">
+                <input id="searchInput" type="search" placeholder="What do you want to play?"
+                    aria-label="Search albums and songs" autocomplete="off">
+                <img class="invert search__icon" src="img/search.svg" width="20" alt="">
+            </form>
+        </div>
+        <nav class="topbar__right" aria-label="Account">
+            <div class="links">
+                <a href="https://www.spotify.com/pk-en/premium/" target="_blank" rel="noopener">Premium</a>
+                <a href="https://support.spotify.com/pk-en/" target="_blank" rel="noopener">Support</a>
+                <a href="https://www.spotify.com/pk-en/download/windows/" target="_blank" rel="noopener">Download</a>
+            </div>
+            <span class="divider" aria-hidden="true"></span>
+            <a class="signup" href="https://www.spotify.com/pk-en/signup" target="_blank" rel="noopener">Sign up</a>
+            <a class="login" href="https://accounts.spotify.com/en/login" target="_blank" rel="noopener">Log in</a>
+        </nav>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar" id="sidebar" aria-label="Your library">
+            <div class="panel">
+                <div class="panel__head">
+                    <img class="invert" src="img/playlist.svg" width="28" alt="">
+                    <h2 id="libraryTitle">Your Library</h2>
+                    <button class="icon-btn close" id="closeMenu" aria-label="Close library"><img class="invert"
+                            src="img/close.svg" width="24" alt=""></button>
+                </div>
+                <ul class="songlist" id="songList" aria-live="polite"></ul>
+                <div class="legal">
+                    <a href="https://www.spotify.com/jp/legal/" target="_blank" rel="noopener">Legal</a>
+                    <a href="https://www.spotify.com/jp/privacy/" target="_blank" rel="noopener">Safety &amp; Privacy
+                        Center</a>
+                    <a href="https://www.spotify.com/jp/legal/privacy-policy/" target="_blank" rel="noopener">Privacy
+                        Policy</a>
+                    <a href="https://www.spotify.com/pk-en/legal/privacy-policy/#s3" target="_blank"
+                        rel="noopener">About Ads</a>
+                    <a href="https://www.spotify.com/jp/accessibility/" target="_blank" rel="noopener">Accessibility</a>
+                </div>
+                <div class="cookies">
+                    <a href="https://www.spotify.com/pk-en/legal/cookies-policy/" target="_blank"
+                        rel="noopener">Cookies</a>
+                </div>
+            </div>
+        </aside>
+        <div class="overlay" id="overlay" hidden></div>
+
+        <main class="content panel" id="content" tabindex="-1">
+            <h1>Spotify Playlists</h1>
+            <div class="cards" id="cards" aria-live="polite"></div>
+            <p class="empty" id="emptyState" hidden>No albums or songs match your search.</p>
+
+            <footer class="site-footer">
+                <div class="site-footer__cols">
+                    <div>
+                        <h4>Company</h4>
+                        <a href="https://www.spotify.com/pk-en/about-us/contact/" target="_blank"
+                            rel="noopener">About</a>
+                        <a href="https://www.lifeatspotify.com/" target="_blank" rel="noopener">Jobs</a>
+                        <a href="https://newsroom.spotify.com/" target="_blank" rel="noopener">For the Record</a>
+                    </div>
+                    <div>
+                        <h4>Communities</h4>
+                        <a href="https://artists.spotify.com/home" target="_blank" rel="noopener">For Artists</a>
+                        <a href="https://creators.spotify.com/" target="_blank" rel="noopener">For Creators</a>
+                        <a href="https://authors.spotify.com/" target="_blank" rel="noopener">For Authors</a>
+                        <a href="https://developer.spotify.com/" target="_blank" rel="noopener">Developers</a>
+                        <a href="https://ads.spotify.com/en-US/" target="_blank" rel="noopener">Advertising</a>
+                        <a href="https://investors.spotify.com/" target="_blank" rel="noopener">Investors</a>
+                        <a href="https://spotifyforvendors.com/" target="_blank" rel="noopener">Venders</a>
+                    </div>
+                    <div>
+                        <h4>Useful Links</h4>
+                        <a href="https://support.spotify.com/pk-en/" target="_blank" rel="noopener">Support</a>
+                        <a href="https://www.spotify.com/pk-en/free/" target="_blank" rel="noopener">Free Mobile App</a>
+                        <a href="https://open.spotify.com/popular-in/pk" target="_blank" rel="noopener">Popular by
+                            Country</a>
+                        <a href="https://open.spotify.com/playlist/37i9dQZF1CLcTo7UzL0sYK" target="_blank"
+                            rel="noopener">Top Song Lyrics</a>
+                        <a href="https://www.spotify.com/pk-en/import-music/" target="_blank" rel="noopener">Import your
+                            music</a>
+                    </div>
+                    <div>
+                        <h4>Spotify Plans</h4>
+                        <a href="https://www.spotify.com/pk-en/premium/" target="_blank" rel="noopener">Premium
+                            Individual</a>
+                        <a href="https://www.spotify.com/pk-en/duo/" target="_blank" rel="noopener">Premium Duo</a>
+                        <a href="https://www.spotify.com/pk-en/family/" target="_blank" rel="noopener">Premium
+                            Family</a>
+                        <a href="https://www.spotify.com/pk-en/student/" target="_blank" rel="noopener">Premium
+                            Student</a>
+                        <a href="https://www.spotify.com/pk-en/free/#ref=spotifycom_footer_free" target="_blank"
+                            rel="noopener">Spotify Free</a>
+                    </div>
+                    <div class="social">
+                        <a href="https://www.instagram.com/spotify" target="_blank" rel="noopener"
+                            aria-label="Instagram"><img src="img/insta.svg" alt=""></a>
+                        <a href="https://x.com/spotify" target="_blank" rel="noopener" aria-label="X"><img
+                                src="img/X.svg" alt=""></a>
+                        <a href="https://www.facebook.com/Spotify" target="_blank" rel="noopener"
+                            aria-label="Facebook"><img src="img/fb.svg" alt=""></a>
+                    </div>
+                </div>
+                <div class="site-footer-2">
+                    <p class="copyright">&copy; 2026 Spotify AB</p>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <section class="player" aria-label="Music player">
+        <div class="player__info">
+            <div class="player__title" id="songTitle">Nothing playing</div>
+            <div class="player__artist" id="songArtist">Pick a song to start</div>
+        </div>
+
+        <div class="player__center">
+            <div class="controls">
+                <button class="icon-btn" id="shuffle" aria-label="Shuffle off" aria-pressed="false" title="Shuffle (S)">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                        <path
+                            d="M17 3h4v4l-1.5-1.5-4.2 4.2-1.4-1.4 4.2-4.2L17 3zM3 7h3.6c1 0 1.9.5 2.5 1.2l7 8.3c.2.3.6.5 1 .5H17v-2l4 3-4 3v-2h-.9c-1 0-1.9-.5-2.5-1.2l-7-8.3c-.2-.3-.6-.5-1-.5H3V7zm0 10h3.6c.4 0 .8-.2 1-.5l1.3-1.5 1.3 1.5-1 1.2c-.6.7-1.5 1.3-2.5 1.3H3v-2zM17 14l-.1.1-1.3-1.5.9-1.1c.4-.3.8-.5 1.2-.5H21v2h-4z" />
+                    </svg>
+                </button>
+                <button class="icon-btn" id="previous" aria-label="Previous song" title="Previous (P)"><img
+                        class="invert" src="img/prevsong.svg" width="30" alt=""></button>
+                <button class="icon-btn play-btn" id="play" aria-label="Play" title="Play / Pause (Space)"><img
+                        class="invert" id="playIcon" src="img/play.svg" width="34" alt=""></button>
+                <button class="icon-btn" id="next" aria-label="Next song" title="Next (N)"><img class="invert"
+                        src="img/nextsong.svg" width="30" alt=""></button>
+                <button class="icon-btn" id="repeat" aria-label="Repeat off" aria-pressed="false" title="Repeat (R)">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                        <path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z" />
+                    </svg>
+                    <span class="repeat-one" id="repeatOne" hidden>1</span>
+                </button>
+            </div>
+            <div class="progress">
+                <span id="currentTime">00:00</span>
+                <div class="seekbar" id="seekbar" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0"
+                    aria-valuemax="100" aria-valuenow="0">
+                    <div class="seekbar__fill" id="seekFill"></div>
+                    <div class="seekbar__thumb" id="seekThumb"></div>
+                </div>
+                <span id="duration">00:00</span>
+            </div>
+        </div>
+
+        <div class="player__volume">
+            <button class="icon-btn" id="mute" aria-label="Mute" title="Mute (M)"><img class="invert"
+                    src="img/volume.svg" width="24" alt=""></button>
+            <input type="range" id="volume" min="0" max="100" value="100" aria-label="Volume">
+        </div>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="js/songs-data.js"></script>
+    <script src="js/spotify.js"></script>
+</body>
+
+</html>
